@@ -114,21 +114,25 @@ p{margin:0}
 .sand--bot{transform:scaleY(1)}
 .stream{stroke:var(--gold);stroke-width:2;stroke-dasharray:3 4;opacity:0}
 .miss{transform-box:fill-box;transform-origin:50% 50%}
-.bubble{display:block;padding:8px 16px;border-radius:var(--r);font-size:.9375rem;line-height:1.35;border:1px solid var(--hair)}
-.mini--chat{flex-direction:column;align-items:stretch;gap:8px}
-.bubble--q{align-self:flex-end;background:#1a1a1d;color:var(--ink)}
-.bubble--a{align-self:flex-start;background:#101012}
-.comp{color:#80848c}
+.mini-search{display:grid;gap:4px;width:min(100%,13rem);font:600 .75rem/1.25 var(--sans)}
+.mini-search svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.mini-search__query,.mini-search__answer,.mini-search__result{display:flex;align-items:center;gap:7px}
+.mini-search__query{padding:5px 9px;border:1px solid var(--hair-strong);border-radius:999px;color:var(--silver)}
+.mini-search__answer{padding:2px 9px 0;color:var(--accent-text)}
+.mini-search__answer svg{fill:currentColor;stroke:none}
+.mini-search__result{padding:6px 9px;border:1px solid var(--accent);border-radius:7px;background:rgba(79,127,181,.13);color:var(--ink)}
+.mini-search__result svg{color:var(--accent-text)}
+.play .mini-search__answer{animation:searchReveal .42s ease-out .24s both}
+.play .mini-search__result{animation:searchReveal .5s ease-out .66s both}
 .play .sand--top{animation:drain 6s ease-in-out infinite}
 .play .sand--bot{animation:fill 6s ease-in-out infinite}
 .play .stream{animation:streamFlow 6s ease-in-out infinite}
 .play .miss{animation:missPulse 2.4s ease-in-out infinite}
-.play .comp{animation:compDim 3.2s ease-in-out infinite}
 @keyframes drain{0%{transform:scaleY(1);opacity:0}6%{opacity:1}84%{transform:scaleY(.12)}100%{transform:scaleY(.12);opacity:0}}
 @keyframes fill{0%{transform:scaleY(.04);opacity:0}6%{opacity:1}84%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 @keyframes streamFlow{0%,4%{opacity:0}10%,80%{opacity:1;stroke-dashoffset:0}90%,100%{opacity:0;stroke-dashoffset:-14}}
 @keyframes missPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes compDim{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes searchReveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 
 /* ---------- offers ---------- */
 .offer{display:grid;gap:32px;grid-template-columns:1fr;margin-bottom:32px;padding:clamp(24px,4vw,48px)}
