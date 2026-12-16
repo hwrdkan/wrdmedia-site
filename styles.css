@@ -579,13 +579,33 @@ main:focus{outline:none}
 .hero__sub,.lede,.page-hero p,.close__head .lede{font-family:var(--display);font-stretch:106%;font-weight:500;letter-spacing:-.005em;line-height:1.5}
 .flow__hint,.flow__ok{font-family:var(--display);font-stretch:104%;font-weight:450}
 
-/* ---------- Spinning-wheel infographic: lots of motion, no distance ---------- */
-.wheel{transform-box:fill-box;transform-origin:50% 50%}
-.dust{fill:none;stroke:var(--silver);stroke-width:2;stroke-linecap:round;opacity:.5}
-.play .wheel{animation:spin 2.2s linear infinite}
-.play .dust{animation:dust 1.1s ease-out infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes dust{0%{opacity:.7;transform:translateX(0)}100%{opacity:0;transform:translateX(-8px)}}
+/* ---------- Unanswered quote infographic ---------- */
+.mini--stale-bid{--bid-duration:6s}
+.bid-sheet{transform:translateY(5px)}
+.bid-sheet__paper,.bid-inbox,.bid-clock__face{fill:var(--panel)}
+.bid-sheet__money,.bid-sheet__lines{stroke-width:1.8}
+.bid-clock__hand{transform-origin:64px 34px}
+.play .bid-sheet{animation:bidWait var(--bid-duration) ease-in-out infinite}
+.play .bid-clock{animation:bidClock var(--bid-duration) ease-in-out infinite}
+.play .bid-clock__hand{animation:bidTick var(--bid-duration) steps(1,end) infinite}
+@keyframes bidWait{
+  0%{opacity:0;transform:translateY(-8px)}
+  8%{opacity:1;transform:translateY(0)}
+  20%,54%{opacity:1;transform:translateY(5px)}
+  78%{opacity:.28;transform:translateY(5px)}
+  92%,100%{opacity:0;transform:translateY(5px)}
+}
+@keyframes bidClock{
+  0%,23%,96%,100%{opacity:0}
+  32%,78%{opacity:1}
+}
+@keyframes bidTick{
+  0%{transform:rotate(0)}
+  43%{transform:rotate(90deg)}
+  56%{transform:rotate(180deg)}
+  69%{transform:rotate(270deg)}
+  82%,100%{transform:rotate(360deg)}
+}
 
 /* Hero subhead: wider measure so it wraps to fewer lines */
 .hero__in>.hero__sub{max-width:min(100%,880px)}
