@@ -888,6 +888,13 @@ a.tryit__launch{text-decoration:none;color:#fff}
 .tier__price{margin:0;font:800 clamp(2.25rem,1.5rem + 2.6vw,3.25rem)/1 var(--display);font-stretch:112%;letter-spacing:-.03em;color:#fff}
 .tier__price small{font:600 1rem var(--sans);letter-spacing:0;color:var(--ink-soft)}
 .tier__out{margin:0;color:#fff;font-weight:600}
+.tier__benchmark-detail,.tier__benchmark-source{color:var(--ink-soft);font-size:.875rem;line-height:1.5}
+.tier__benchmark-source{margin:14px 0 0;max-width:76ch}
+.engagement-comparison{display:grid;gap:28px;margin-top:24px}
+.engagement-comparison .tiers{grid-template-columns:1fr;gap:12px;margin-top:14px}
+.engagement-comparison .tier{gap:10px;padding:clamp(18px,2.5vw,26px)}
+.engagement-comparison + .tier__terms{margin-top:24px}
+@media(min-width:900px){.engagement-comparison{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start}}
 .tier .ticks{margin:0}
 .tier__plus{font-weight:700;color:#fff}
 .tier__anchor{margin:28px auto 8px;max-width:60ch;text-align:center;font:700 1.125rem/1.4 var(--sans);color:#fff}
