@@ -948,10 +948,6 @@ a.tryit__launch{text-decoration:none;color:#fff}
 .overview__detail-body{display:grid;gap:18px;padding:6px clamp(14px,3vw,24px) 22px}
 .overview__detail-body .products__more{margin:0}
 .overview__detail-body .about__more{margin-top:16px}
-.service-feature__panel{display:grid;gap:16px;padding:clamp(22px,4vw,44px)}
-.service-feature__panel h2,.service-feature__panel .products__more{margin:0}
-.service-feature__panel .products__more{justify-content:flex-start}
-.service-feature__panel .linkcard{box-shadow:none}
 .production-card h3{margin:0 0 8px}
 .production-card p{color:var(--ink-soft);line-height:1.55}
 .production-card[id]{scroll-margin-top:76px}
