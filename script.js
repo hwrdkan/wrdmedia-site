@@ -5,6 +5,10 @@ const CONFIG = {
   formInbox: "HwrdKan@gmail.com",  // FormSubmit stays on the already-activated inbox
   phone: "(469) 213-0162",
   phoneTel: "+14692130162",
+  social: [
+    { name: "Facebook", url: "https://www.facebook.com/hwrdkan/", icon: "facebook-icon.png" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/howardkan", icon: "linkedin-icon.png" },
+  ],
   city: "Frisco, TX",
   timezone: "America/Chicago",
   bookingWorkerUrl: "https://wrdmedia-booking.hwrdkan.workers.dev",
@@ -19,6 +23,32 @@ const show = (el, on = true) => { el.hidden = !on; };
 // Contact links from config
 document.querySelectorAll("[data-phone-link]").forEach(a => { a.href = "tel:" + CONFIG.phoneTel; a.textContent = CONFIG.phone; });
 document.querySelectorAll("[data-email-link]").forEach(a => { a.href = "mailto:" + CONFIG.email; a.textContent = CONFIG.email; });
+
+function socialLinks() {
+  const group = document.createElement("div");
+  group.className = "social-links";
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", "Howard Kan on social media");
+
+  for (const { name, url, icon } of CONFIG.social) {
+    const link = document.createElement("a");
+    link.href = url;
+    const image = document.createElement("img");
+    image.src = `/assets/email-signature/${icon}`;
+    image.alt = name;
+    image.width = 24;
+    image.height = 24;
+    link.append(image);
+    group.append(link);
+  }
+
+  return group;
+}
+
+const contactLinks = $("#book .direct");
+if (contactLinks) contactLinks.after(socialLinks());
+const footer = $(".foot__top");
+if (footer) footer.append(socialLinks());
 
 const fmtTime = iso => new Intl.DateTimeFormat("en-US", { timeZone: CONFIG.timezone, hour: "numeric", minute: "2-digit" }).format(new Date(iso));
 const fmtDay = (iso, opts) => new Intl.DateTimeFormat("en-US", { timeZone: CONFIG.timezone, ...opts }).format(new Date(iso));
