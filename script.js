@@ -193,6 +193,7 @@ const dayKey = iso => new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.timezo
     const items = [...root.querySelectorAll("[data-cf-item]")];
     const n = items.length;
     if (!stage || !cardsEl || n < 2) return;
+    root.dataset.ready = "";
     let active = Math.min(n - 1, Math.max(0, parseInt(root.dataset.start || "0", 10) || 0));
     const rel = i => { const raw = i - active; return raw > n / 2 ? raw - n : raw < -n / 2 ? raw + n : raw; };
 
@@ -204,12 +205,19 @@ const dayKey = iso => new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.timezo
       return b;
     };
     stage.append(arrow(-1, "Previous service"), arrow(1, "Next service"));
-    const dotsEl = document.createElement("div"); dotsEl.className = "cf3d__dots";
-    const dots = items.map((it, i) => {
-      const d = document.createElement("button"); d.type = "button"; d.className = "cf3d__dot"; d.setAttribute("aria-label", "Show service " + (i + 1));
-      d.innerHTML = "<span></span>"; d.addEventListener("click", () => go(i)); dotsEl.append(d); return d;
+    const controls = document.createElement("div");
+    controls.className = "cf3d__choices";
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-label", "Choose a service");
+    const choices = items.map((item, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = item.querySelector("h3").textContent;
+      button.addEventListener("click", () => go(index));
+      controls.append(button);
+      return button;
     });
-    root.append(dotsEl);
+    root.insertBefore(controls, stage);
 
     function render() {
       items.forEach((el, i) => {
@@ -223,17 +231,24 @@ const dayKey = iso => new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.timezo
         el.setAttribute("aria-hidden", center ? "false" : "true");
         el.querySelectorAll("a,button").forEach(c => { if (center) c.removeAttribute("tabindex"); else c.setAttribute("tabindex", "-1"); });
       });
-      dots.forEach((d, i) => d.setAttribute("aria-current", i === active ? "true" : "false"));
+      choices.forEach((button, index) => button.setAttribute("aria-pressed", String(index === active)));
     }
     function go(i) { active = (i + n) % n; render(); }
 
     // swipe / drag (same 40px threshold as the original)
-    let sx = null;
-    cardsEl.addEventListener("pointerdown", e => { sx = e.clientX; });
-    cardsEl.addEventListener("pointerup", e => { if (sx === null) return; const dx = e.clientX - sx; if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1)); sx = null; });
+    let sx = null, swiped = false;
+    cardsEl.addEventListener("pointerdown", e => { sx = e.clientX; swiped = false; });
+    cardsEl.addEventListener("pointerup", e => {
+      if (sx === null) return;
+      const dx = e.clientX - sx;
+      swiped = Math.abs(dx) > 40;
+      if (swiped) go(active + (dx < 0 ? 1 : -1));
+      sx = null;
+    });
     cardsEl.addEventListener("pointercancel", () => { sx = null; });
     // a side card brings itself to the centre instead of acting on what it contains
     cardsEl.addEventListener("click", e => {
+      if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; return; }
       const card = e.target.closest("[data-cf-item]");
       if (card && card.dataset.state !== "center") { e.preventDefault(); e.stopPropagation(); go(items.indexOf(card)); }
     }, true);
@@ -532,29 +547,48 @@ const dayKey = iso => new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.timezo
   });
 })();
 
-/* ---------- Mobile menu: hamburger with collapsible sections ---------- */
-(function mobileMenu() {
+/* ---------- Service navigation ---------- */
+(function navigation() {
   const bar = document.querySelector("header.bar, header.pagebar");
   if (!bar) return;
-  const MENU = [
-    { t: "Home", href: "/" },
-    { t: "Services", items: [
-      ["Marketing leadership", "/services/marketing-director/"],
-      ["Websites, content & visibility", "/services/ai-answer-visibility/"],
-      ["Visualization & quoting", "/services/3d-sales-tools/"],
-      ["AI teams & automation", "/services/ai-phone-assistants/"],
-      ["All services & pricing", "/services/"]
-    ] },
-    { t: "About", href: "/about/" },
+  const services = [
+    ["Architect", "Marketing leadership", "/services/marketing-director/"],
+    ["Ascend", "Google and AI visibility", "/services/ai-answer-visibility/"],
+    ["Studio", "Websites and content", "/services/web-content-studio/"],
+    ["Envision", "Visualization and quoting", "/services/3d-sales-tools/"],
+    ["Relay", "AI teams and automation", "/services/ai-phone-assistants/"],
   ];
   const path = location.pathname.replace(/\/index\.html$/, "/");
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const cur = h => (h === path ? ' aria-current="page"' : "");
+  const serviceLinks = services.map(([name, description, href]) =>
+    `<a href="${href}"${cur(href)}><strong>${esc(name)}</strong><span>${esc(description)}</span></a>`
+  ).join("") + `<a href="/services/"${cur("/services/")}>All services &amp; pricing</a>`;
+
+  const oldServices = $(".bar__nav a[href='/services/']", bar);
+  if (oldServices) {
+    const desktopServices = document.createElement("details");
+    desktopServices.className = "desktop-services";
+    desktopServices.innerHTML = `<summary${path.startsWith("/services/") ? ' class="is-current"' : ""}>Services</summary><div class="desktop-services__panel">${serviceLinks}</div>`;
+    oldServices.replaceWith(desktopServices);
+    document.addEventListener("click", e => { if (!desktopServices.contains(e.target)) desktopServices.open = false; });
+    desktopServices.addEventListener("focusout", e => { if (!desktopServices.contains(e.relatedTarget)) desktopServices.open = false; });
+    desktopServices.addEventListener("keydown", e => {
+      if (e.key !== "Escape" || !desktopServices.open) return;
+      desktopServices.open = false;
+      $("summary", desktopServices).focus();
+    });
+  }
+
+  const MENU = [
+    { t: "Home", href: "/" },
+    { t: "Services", links: serviceLinks },
+    { t: "About", href: "/about/" },
+  ];
   let html = "";
   MENU.forEach(m => {
     if (m.href) { html += '<a class="mnav__link" href="' + m.href + '"' + cur(m.href) + ">" + esc(m.t) + "</a>"; return; }
-    html += '<details class="mnav__sec" open><summary>' + esc(m.t) + '</summary><div class="mnav__sub">' +
-      m.items.map(i => '<a href="' + i[1] + '"' + cur(i[1]) + ">" + esc(i[0]) + "</a>").join("") + "</div></details>";
+    html += `<details class="mnav__sec" open><summary>${esc(m.t)}</summary><div class="mnav__sub">${m.links}</div></details>`;
   });
   html += '<a class="btn btn--block mnav__cta" href="/#book">Book a Call</a>';
 
