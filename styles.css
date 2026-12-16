@@ -109,10 +109,33 @@ p{margin:0}
 .mini__count small{font-size:.9375rem;font-weight:600;color:var(--silver)}
 .m-stroke{fill:none;stroke:var(--silver);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .m-gold{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.sand{fill:#B8773A;transform-box:fill-box;transform-origin:50% 100%}
-.sand--top{transform:scaleY(.18)}
-.sand--bot{transform:scaleY(1)}
-.stream{stroke:var(--gold);stroke-width:2;stroke-dasharray:3 4;opacity:0}
+.mini--ad-burn{--burn-duration:5.6s}
+.burn-bill,.burn-flame,.burn-smoke{transform-box:fill-box;transform-origin:center}
+.burn-bill{fill:var(--panel);stroke:var(--accent-text);stroke-width:1.8;stroke-linecap:round}
+.burn-bill path{fill:none}
+.burn-flame{fill:#f17a5b;transform-origin:center bottom}
+.burn-flame__core{fill:#ffc58a}
+.burn-smoke{opacity:0;stroke-width:2}
+.play .burn-bill{animation:burnBill var(--burn-duration) ease-in-out infinite}
+.play .burn-flame{animation:burnFlame var(--burn-duration) ease-in-out infinite}
+.play .burn-smoke{animation:burnSmoke var(--burn-duration) ease-out infinite}
+@keyframes burnBill{
+  0%{opacity:0;transform:translateY(-4px)}
+  8%,16%{opacity:1;transform:translateY(0)}
+  29%{opacity:1;transform:translateY(20px) scale(.76)}
+  41%,100%{opacity:0;transform:translateY(34px) scale(.2)}
+}
+@keyframes burnFlame{
+  0%,31%,73%,100%{opacity:0;transform:scale(.38)}
+  44%{opacity:1;transform:scale(1.08)}
+  51%{opacity:1;transform:scale(.86,.94)}
+  58%{opacity:1;transform:scale(1)}
+}
+@keyframes burnSmoke{
+  0%,50%{opacity:0;transform:translate(-3px,5px) scale(.7)}
+  63%{opacity:.76}
+  88%,100%{opacity:0;transform:translate(8px,-15px) scale(1.16)}
+}
 .miss{transform-box:fill-box;transform-origin:50% 50%}
 .mini-search{--overview-duration:6.4s;display:grid;gap:4px;width:min(100%,13rem);font:600 .75rem/1.25 var(--sans)}
 .mini-search svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
@@ -129,13 +152,7 @@ p{margin:0}
 .play .mini-search__answer::after{animation:overviewShine var(--overview-duration) ease-out infinite}
 .play .mini-search__chevron{animation:overviewChevron var(--overview-duration) ease-in-out infinite}
 .play .mini-search__result{animation:overviewDropdown var(--overview-duration) ease-in-out infinite}
-.play .sand--top{animation:drain 6s ease-in-out infinite}
-.play .sand--bot{animation:fill 6s ease-in-out infinite}
-.play .stream{animation:streamFlow 6s ease-in-out infinite}
 .play .miss{animation:missPulse 2.4s ease-in-out infinite}
-@keyframes drain{0%{transform:scaleY(1);opacity:0}6%{opacity:1}84%{transform:scaleY(.12)}100%{transform:scaleY(.12);opacity:0}}
-@keyframes fill{0%{transform:scaleY(.04);opacity:0}6%{opacity:1}84%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-@keyframes streamFlow{0%,4%{opacity:0}10%,80%{opacity:1;stroke-dashoffset:0}90%,100%{opacity:0;stroke-dashoffset:-14}}
 @keyframes missPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @keyframes overviewShine{0%{opacity:0;transform:translateX(-100%)}4%{opacity:1}12%,100%{opacity:0;transform:translateX(100%)}}
 @keyframes overviewChevron{0%,4%,87%,100%{transform:rotate(0)}10%,78%{transform:rotate(180deg)}}
@@ -352,7 +369,6 @@ input:focus,textarea:focus{border-color:#fff;outline:none;box-shadow:0 0 0 3px r
   .reveal,.hero__in>*,.logo__img{opacity:1;transform:none}
   .rule{transform:none}
   .logo__glow{opacity:.3}
-  .sand--top{transform:scaleY(.18)}
 }
 
 /* ---------- v4: metallic sheen, progress line, 3D embed, partner section ---------- */
@@ -741,8 +757,6 @@ input:focus,textarea:focus{border-color:var(--slate-text);box-shadow:0 0 0 3px r
 .crumbs a:hover,.foot nav a:hover,.foot__areas a:hover,.cf3d__link:hover,.prose__body a:hover{color:var(--sage-text)}
 .foot__areas span{color:#FFFFFF}
 
-/* Hourglass sand: neutral, not bronze */
-.sand{fill:#74808B}
 /* ---------- v9: one palette. Cool neutrals plus a single steel-blue accent ---------- */
 :root{
   --black:#0A0B0D;--panel:#14161A;
