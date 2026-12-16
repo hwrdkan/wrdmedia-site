@@ -539,12 +539,11 @@ const dayKey = iso => new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.timezo
   const MENU = [
     { t: "Home", href: "/" },
     { t: "Services", items: [
-      ["Fractional CMO", "/fractional-cmo/"],
-      ["Ascend: Google and AI visibility", "/services/ai-answer-visibility/"],
-      ["Envision: 3D sales tools", "/services/3d-sales-tools/"],
-      ["Architect: marketing director", "/services/marketing-director/"],
-      ["AI receptionist", "/services/ai-phone-assistants/"],
-      ["All services and pricing", "/services/"]
+      ["Marketing leadership", "/services/marketing-director/"],
+      ["Websites, content & visibility", "/services/ai-answer-visibility/"],
+      ["Visualization & quoting", "/services/3d-sales-tools/"],
+      ["AI teams & automation", "/services/ai-phone-assistants/"],
+      ["All services & pricing", "/services/"]
     ] },
     { t: "Industries", items: [
       ["Pergolas and outdoor living", "/pergola-contractor-marketing/"],
@@ -555,25 +554,21 @@ const dayKey = iso => new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.timezo
       ["Pools and spas", "/pool-spa-contractor-marketing/"],
       ["Concrete and epoxy", "/concrete-epoxy-contractor-marketing/"]
     ] },
-    { t: "Areas we serve", items: [
-      ["Frisco, TX", "/frisco-tx/"], ["McKinney, TX", "/mckinney-tx/"], ["Prosper, TX", "/prosper-tx/"],
-      ["Plano, TX", "/plano-tx/"], ["Allen, TX", "/allen-tx/"], ["Dallas-Fort Worth", "/dallas-fort-worth/"]
-    ] },
-    { t: "Try the tools", items: [
+    { t: "Live demos", items: [
       ["3D pergola designer", "/pergola/"],
       ["Turf photo visualizer", "https://turf.wrdmedia.com/"]
     ] },
-    { t: "Guides", href: "/guides/" },
     { t: "About", href: "/about/" },
     { t: "Contact", href: "/#contact" }
   ];
   const path = location.pathname.replace(/\/index\.html$/, "/");
+  const activeGroup = MENU.find(m => m.items?.some(([, href]) => href === path)) || MENU[1];
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const cur = h => (h === path ? ' aria-current="page"' : "");
   let html = "";
   MENU.forEach(m => {
     if (m.href) { html += '<a class="mnav__link" href="' + m.href + '"' + cur(m.href) + ">" + esc(m.t) + "</a>"; return; }
-    const open = m.items.some(i => i[1] === path);
+    const open = m === activeGroup;
     html += '<details class="mnav__sec" name="mnav"' + (open ? " open" : "") + "><summary>" + esc(m.t) + '</summary><div class="mnav__sub">' +
       m.items.map(i => '<a href="' + i[1] + '"' + cur(i[1]) + ">" + esc(i[0]) + "</a>").join("") + "</div></details>";
   });
