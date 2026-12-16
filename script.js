@@ -120,6 +120,37 @@ const dayKey = iso => new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.timezo
   }), { threshold: 0.3 });
   items.forEach(e => io.observe(e));
 
+  // Keep the whole answer in the layout while progressively revealing its letters.
+  document.querySelectorAll(".mini-search__result").forEach(result => {
+    const typed = $(".mini-search__typed", result);
+    const pending = $(".mini-search__pending", result);
+    const answer = typed.textContent;
+    let frame;
+
+    result.addEventListener("animationstart", event => {
+      if (event.animationName !== "overviewDropdown") return;
+      cancelAnimationFrame(frame);
+      typed.textContent = "";
+      pending.textContent = answer;
+      const typeAt = performance.now() + 460;
+      const type = now => {
+        const progress = Math.max(0, Math.min(1, (now - typeAt) / 1350));
+        const length = Math.floor(progress * answer.length);
+        typed.textContent = answer.slice(0, length);
+        pending.textContent = answer.slice(length);
+        if (progress < 1) frame = requestAnimationFrame(type);
+      };
+      frame = requestAnimationFrame(type);
+    });
+
+    result.addEventListener("animationcancel", event => {
+      if (event.animationName !== "overviewDropdown") return;
+      cancelAnimationFrame(frame);
+      typed.textContent = answer;
+      pending.textContent = "";
+    });
+  });
+
   // AI answer flip: replay on click or key
   const flip = $(".flip");
   if (flip) {

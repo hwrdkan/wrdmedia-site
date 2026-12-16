@@ -114,16 +114,20 @@ p{margin:0}
 .sand--bot{transform:scaleY(1)}
 .stream{stroke:var(--gold);stroke-width:2;stroke-dasharray:3 4;opacity:0}
 .miss{transform-box:fill-box;transform-origin:50% 50%}
-.mini-search{display:grid;gap:4px;width:min(100%,13rem);font:600 .75rem/1.25 var(--sans)}
+.mini-search{--overview-duration:4.8s;display:grid;gap:4px;width:min(100%,13rem);font:600 .75rem/1.25 var(--sans)}
 .mini-search svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.mini-search__query,.mini-search__answer,.mini-search__result{display:flex;align-items:center;gap:7px}
+.mini-search__query,.mini-search__answer{display:flex;align-items:center;gap:7px}
 .mini-search__query{padding:5px 9px;border:1px solid var(--hair-strong);border-radius:999px;color:var(--silver)}
-.mini-search__answer{padding:2px 9px 0;color:var(--accent-text)}
-.mini-search__answer svg{fill:currentColor;stroke:none}
-.mini-search__result{padding:6px 9px;border:1px solid var(--accent);border-radius:7px;background:rgba(79,127,181,.13);color:var(--ink)}
-.mini-search__result svg{color:var(--accent-text)}
-.play .mini-search__answer{animation:searchReveal .42s ease-out .24s both}
-.play .mini-search__result{animation:searchReveal .5s ease-out .66s both}
+.mini-search__answer{position:relative;overflow:hidden;padding:3px 9px;color:var(--accent-text)}
+.mini-search__answer::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(100deg,transparent 20%,rgba(141,179,221,.32) 50%,transparent 80%)}
+.mini-search__answer svg:first-child{fill:currentColor;stroke:none}
+.mini-search__chevron{margin-inline-start:auto;transform:rotate(180deg)}
+.mini-search__result{padding:6px 9px;border:1px solid var(--accent);border-radius:7px;background:rgba(79,127,181,.13);color:var(--ink);font-weight:500}
+.mini-search__pending{visibility:hidden}
+.mini-search__pending:not(:empty)::before{content:"";position:absolute;height:1em;border-inline-start:1px solid var(--accent-text);visibility:visible;animation:overviewCaret .55s steps(1) infinite}
+.play .mini-search__answer::after{animation:overviewShine .7s ease-out both}
+.play .mini-search__chevron{animation:overviewChevron var(--overview-duration) ease-in-out both}
+.play .mini-search__result{animation:overviewDropdown var(--overview-duration) ease-in-out both}
 .play .sand--top{animation:drain 6s ease-in-out infinite}
 .play .sand--bot{animation:fill 6s ease-in-out infinite}
 .play .stream{animation:streamFlow 6s ease-in-out infinite}
@@ -132,7 +136,13 @@ p{margin:0}
 @keyframes fill{0%{transform:scaleY(.04);opacity:0}6%{opacity:1}84%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 @keyframes streamFlow{0%,4%{opacity:0}10%,80%{opacity:1;stroke-dashoffset:0}90%,100%{opacity:0;stroke-dashoffset:-14}}
 @keyframes missPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes searchReveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes overviewShine{0%{opacity:0;transform:translateX(-100%)}26%{opacity:1}100%{opacity:0;transform:translateX(100%)}}
+@keyframes overviewChevron{0%,4%,100%{transform:rotate(0)}12%,87%{transform:rotate(180deg)}}
+@keyframes overviewDropdown{
+  0%,4%,100%{clip-path:inset(0 0 100% 0 round 7px);opacity:0}
+  12%,87%{clip-path:inset(0 0 0 0 round 7px);opacity:1}
+}
+@keyframes overviewCaret{50%{opacity:0}}
 
 /* ---------- offers ---------- */
 .offer{display:grid;gap:32px;grid-template-columns:1fr;margin-bottom:32px;padding:clamp(24px,4vw,48px)}
