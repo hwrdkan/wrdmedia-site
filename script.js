@@ -127,21 +127,23 @@ const dayKey = iso => new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.timezo
     const answer = typed.textContent;
     let frame;
 
-    result.addEventListener("animationstart", event => {
+    const startTyping = event => {
       if (event.animationName !== "overviewDropdown") return;
       cancelAnimationFrame(frame);
       typed.textContent = "";
       pending.textContent = answer;
-      const typeAt = performance.now() + 460;
+      const typeAt = performance.now() + 560;
       const type = now => {
-        const progress = Math.max(0, Math.min(1, (now - typeAt) / 1350));
+        const progress = Math.max(0, Math.min(1, (now - typeAt) / 1550));
         const length = Math.floor(progress * answer.length);
         typed.textContent = answer.slice(0, length);
         pending.textContent = answer.slice(length);
         if (progress < 1) frame = requestAnimationFrame(type);
       };
       frame = requestAnimationFrame(type);
-    });
+    };
+    result.addEventListener("animationstart", startTyping);
+    result.addEventListener("animationiteration", startTyping);
 
     result.addEventListener("animationcancel", event => {
       if (event.animationName !== "overviewDropdown") return;
