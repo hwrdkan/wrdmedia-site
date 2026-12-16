@@ -545,31 +545,15 @@ const dayKey = iso => new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.timezo
       ["AI teams & automation", "/services/ai-phone-assistants/"],
       ["All services & pricing", "/services/"]
     ] },
-    { t: "Industries", items: [
-      ["Pergolas and outdoor living", "/pergola-contractor-marketing/"],
-      ["Turf and rubber surfacing", "/turf-contractor-marketing/"],
-      ["Roofing", "/roofing-contractor-marketing/"],
-      ["Fencing", "/fencing-contractor-marketing/"],
-      ["Decks and outdoor kitchens", "/deck-outdoor-kitchen-contractor-marketing/"],
-      ["Pools and spas", "/pool-spa-contractor-marketing/"],
-      ["Concrete and epoxy", "/concrete-epoxy-contractor-marketing/"]
-    ] },
-    { t: "Live demos", items: [
-      ["3D pergola designer", "/pergola/"],
-      ["Turf photo visualizer", "https://turf.wrdmedia.com/"]
-    ] },
     { t: "About", href: "/about/" },
-    { t: "Contact", href: "/#contact" }
   ];
   const path = location.pathname.replace(/\/index\.html$/, "/");
-  const activeGroup = MENU.find(m => m.items?.some(([, href]) => href === path)) || MENU[1];
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const cur = h => (h === path ? ' aria-current="page"' : "");
   let html = "";
   MENU.forEach(m => {
     if (m.href) { html += '<a class="mnav__link" href="' + m.href + '"' + cur(m.href) + ">" + esc(m.t) + "</a>"; return; }
-    const open = m === activeGroup;
-    html += '<details class="mnav__sec" name="mnav"' + (open ? " open" : "") + "><summary>" + esc(m.t) + '</summary><div class="mnav__sub">' +
+    html += '<details class="mnav__sec" open><summary>' + esc(m.t) + '</summary><div class="mnav__sub">' +
       m.items.map(i => '<a href="' + i[1] + '"' + cur(i[1]) + ">" + esc(i[0]) + "</a>").join("") + "</div></details>";
   });
   html += '<a class="btn btn--block mnav__cta" href="/#book">Book a Call</a>';
