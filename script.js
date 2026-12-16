@@ -621,7 +621,7 @@ const dayKey = iso => new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.timezo
   let html = "";
   MENU.forEach(m => {
     if (m.href) { html += '<a class="mnav__link" href="' + m.href + '"' + cur(m.href) + ">" + esc(m.t) + "</a>"; return; }
-    html += `<details class="mnav__sec" open><summary>${esc(m.t)}</summary><div class="mnav__sub">${m.links}</div></details>`;
+    html += `<details class="mnav__sec"><summary>${esc(m.t)}</summary><div class="mnav__sub">${m.links}</div></details>`;
   });
   html += '<a class="btn btn--block mnav__cta" href="/#book">Book a Call</a>';
 
@@ -645,6 +645,7 @@ const dayKey = iso => new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.timezo
   const mq = matchMedia("(min-width:760px)");
   function setOpen(o) {
     if (o && mq.matches) return;
+    if (!o) $(".mnav__sec", panel).open = false;
     panel.style.setProperty("--bar-h", bar.getBoundingClientRect().height + "px");
     panel.hidden = !o;
     btn.setAttribute("aria-expanded", String(o));
