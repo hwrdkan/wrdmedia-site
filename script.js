@@ -2,7 +2,6 @@
 const CONFIG = {
   businessName: "WRD Media",
   email: "hk@wrdmedia.com",
-  formInbox: "HwrdKan@gmail.com",  // FormSubmit stays on the already-activated inbox
   phone: "(469) 213-0162",
   phoneTel: "+14692130162",
   social: [
@@ -13,7 +12,7 @@ const CONFIG = {
   timezone: "America/Chicago",
   bookingWorkerUrl: "https://wrdmedia-booking.hwrdkan.workers.dev",
   bookingDaysAhead: 14,
-  formEndpoint: "https://formsubmit.co/ajax/",  // + email
+  formEndpoint: "https://formsubmit.co/ajax/3e8812d2bea3df413e5668aa60fa757e",
 };
 /* ===================================================== */
 
@@ -521,7 +520,7 @@ const dayKey = iso => new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.timezo
     let sent = true;
     try {
       const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
-      const r = await fetch(CONFIG.formEndpoint + CONFIG.formInbox, {
+      const r = await fetch(CONFIG.formEndpoint, {
         method: "POST", signal: ctl.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ name, email, phone, business, message, _subject: "New WRD Media inquiry from " + name, _honey: "", _captcha: "false" }),
@@ -559,7 +558,7 @@ const dayKey = iso => new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.timezo
       msg.textContent = "Please fill in your name, a valid email, your business and a message."; show(msg); return;
     }
     btn.disabled = true; btn.textContent = "Sending…";
-    fetch(CONFIG.formEndpoint + CONFIG.formInbox, {
+    fetch(CONFIG.formEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({

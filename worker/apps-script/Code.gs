@@ -1,4 +1,4 @@
-// WRD Media booking backend. Runs as the Google account that deploys it (hwrdkan@gmail.com),
+// WRD Media booking backend. Runs as the Google account that deploys it,
 // so no OAuth client, key or refresh token is stored anywhere.
 // Rules: weekdays 9am-5pm Central, 30-minute slots, 24-hour minimum lead time.
 var TZ = 'America/Chicago';

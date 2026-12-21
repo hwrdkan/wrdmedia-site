@@ -1,5 +1,5 @@
 // WRD Media booking proxy. The site talks to this Worker; the Worker forwards to the
-// Google Apps Script web app that reads and writes hwrdkan@gmail.com's calendar.
+// Google Apps Script web app that reads and writes the booking calendar.
 // No secrets. APPS_SCRIPT_URL and ALLOWED_ORIGINS have public defaults, overridable with vars.
 const DEFAULTS = {
   // Public by design: the web app only exposes free slots and a booking action.
