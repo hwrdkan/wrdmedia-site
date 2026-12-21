@@ -1,3 +1,52 @@
 User-agent: *
 Allow: /
+
+# Traditional and AI search / citation indexers (always allow)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+# User-initiated AI fetchers
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# AI grounding and foundation-model crawlers (allowed for public brand recall)
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# Note: /resume/ and /email-signature/ stay crawlable here so crawlers
+# observe their meta robots and X-Robots-Tag noindex, nofollow, noarchive rules.
+
 Sitemap: https://wrdmedia.com/sitemap.xml

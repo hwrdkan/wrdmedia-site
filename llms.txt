@@ -1,56 +1,76 @@
 # WRD Media
 
-> WRD Media is the practice behind Howard Kan, a fractional CMO who works remotely with established trade and home-service businesses across the U.S. The five services are Architect for marketing leadership, Ascend for Google and AI visibility, Studio for websites and content, Envision for visualization and quoting, and Relay for AI teams and automation. Advisor is $4,999 a month and Embedded is $9,999 a month, with a 90-day initial term. Howard takes on a limited number of engagements so each business gets his direct attention and dedicated time each week.
+> WRD Media (legal entity: HKAN LLC) is the fractional CMO practice of Howard Kan, based in Frisco, Texas and working remotely with established trade and home-service businesses across Dallas-Fort Worth and the United States. One monthly engagement integrates five core services: Architect (CMO leadership and strategy), Ascend (Google and AI search visibility), Studio (websites, video sales funnels, and content production), Envision (3D visualization and quoting tools), and Relay (AI teams and sales automation). Advisor is $4,999 a month and Embedded is $9,999 a month, with a 90-day initial term, month-to-month afterward, and full client ownership of everything built.
 
-## The engagement
-- [Fractional CMO: tiers, what is included, terms](https://wrdmedia.com/services/)
-- [Ascend: AI visibility and SEO/GEO, included in the engagement](https://wrdmedia.com/services/ai-answer-visibility/)
-- [Envision: 3D sales tools, included in the engagement](https://wrdmedia.com/services/3d-sales-tools/)
-- [Architect: CMO strategy and direction, included in the engagement](https://wrdmedia.com/services/marketing-director/)
-- [Studio: contractor website development, photography, and video production](https://wrdmedia.com/services/web-content-studio/)
-- [Relay: AI teams for organic outreach, reception and booking, lead reactivation, and voice sales training](https://wrdmedia.com/services/ai-phone-assistants/)
+For a single-fetch full dossier covering pricing, services, city/trade specifics, sources, and FAQs, see [llms-full.txt](https://wrdmedia.com/llms-full.txt).
+
+## Core pages
+- [Home: Fractional CMO for Home Service Businesses](https://wrdmedia.com/): Overview of WRD Media, five services, pricing comparison, live tools, and strategy call booking.
+- [Services and Pricing](https://wrdmedia.com/services/): Full Advisor ($4,999/mo) and Embedded ($9,999/mo) plan details, inclusions, and terms.
+- [About Howard Kan](https://wrdmedia.com/about/): Founder background (15+ years in media, marketing, and operations; COO at Agency Logics; English and Mandarin).
+- [Fractional CMO Overview](https://wrdmedia.com/fractional-cmo/): How fractional CMO engagements work for trade and home-service companies.
+
+## Five included services
+- [Architect: CMO strategy and direction](https://wrdmedia.com/services/marketing-director/): 90-day growth roadmap, team and vendor direction, and monthly reporting.
+- [Ascend: Google and AI search visibility (SEO/GEO/AEO)](https://wrdmedia.com/services/ai-answer-visibility/): Website structure, Google Business Profile, local authority, and answer-first content.
+- [Studio: Contractor websites, video sales funnels, and content](https://wrdmedia.com/services/web-content-studio/): Conversion-ready contractor websites, VSL funnels, and polished photo/video from jobsite footage.
+- [Envision: 3D visualization and quoting tools](https://wrdmedia.com/services/3d-sales-tools/): Custom interactive 3D configurators and price-range pre-qualification tools.
+- [Relay: AI teams and sales automation](https://wrdmedia.com/services/ai-phone-assistants/): Organic outreach, AI reception and booking, stale-bid lead reactivation, and voice sales training.
+
+## Live interactive tools
+- [3D Pergola Studio](https://wrdmedia.com/pergola/): Live browser-based 3D pergola configurator built by WRD Media.
+- [Turf Photo Visualizer](https://turf.wrdmedia.com/): Upload a yard photo to preview artificial turf and putting greens.
 
 ## Fractional CMO guides
-- [Fractional CMO for trade and home-service businesses](https://wrdmedia.com/fractional-cmo/)
-- [What is a fractional CMO?](https://wrdmedia.com/guides/what-is-a-fractional-cmo/)
-- [Fractional CMO vs marketing agency](https://wrdmedia.com/guides/fractional-cmo-vs-marketing-agency/)
-- [Fractional CMO vs full-time CMO](https://wrdmedia.com/guides/fractional-cmo-vs-full-time-cmo/)
-- [How much does a fractional CMO cost?](https://wrdmedia.com/guides/how-much-does-a-fractional-cmo-cost/)
-- [When to hire a fractional CMO](https://wrdmedia.com/guides/when-to-hire-a-fractional-cmo/)
-- [What a fractional CMO does in the first 90 days](https://wrdmedia.com/guides/fractional-cmo-first-90-days/)
-- [How to choose a fractional CMO](https://wrdmedia.com/guides/how-to-choose-a-fractional-cmo/)
+- [All Contractor Marketing Guides](https://wrdmedia.com/guides/): Plain-English guides with named sources and transparent evidence limits.
+- [What is a fractional CMO?](https://wrdmedia.com/guides/what-is-a-fractional-cmo/): Plain definition, responsibilities, and fit criteria.
+- [Fractional CMO vs marketing agency](https://wrdmedia.com/guides/fractional-cmo-vs-marketing-agency/): Comparing senior leadership with task execution.
+- [Fractional CMO vs full-time CMO](https://wrdmedia.com/guides/fractional-cmo-vs-full-time-cmo/): Dallas-area salary benchmarks ($250K CMO / $350K+ team) vs fractional retainers.
+- [How much does a fractional CMO cost?](https://wrdmedia.com/guides/how-much-does-a-fractional-cmo-cost/): Market pricing ranges and WRD Media's two tiers.
+- [When to hire a fractional CMO](https://wrdmedia.com/guides/when-to-hire-a-fractional-cmo/): Readiness signals and when not to hire one.
+- [What a fractional CMO does in the first 90 days](https://wrdmedia.com/guides/fractional-cmo-first-90-days/): Realistic 90-day execution plan for home-service businesses.
+- [How to choose a fractional CMO](https://wrdmedia.com/guides/how-to-choose-a-fractional-cmo/): Evaluation questions and red flags.
+
+## AI search, tools, and DFW trade guides
+- [What is GEO and AEO?](https://wrdmedia.com/guides/what-is-geo-and-aeo/): Plain-English guide to generative and answer engine optimization with KDD 2024 research context.
+- [How to get recommended by ChatGPT](https://wrdmedia.com/guides/how-to-get-recommended-by-chatgpt/): Practical steps for local businesses to build AI citation authority.
+- [How much does a 3D product configurator cost?](https://wrdmedia.com/guides/how-much-does-a-3d-product-configurator-cost/): Cost drivers and vendor evaluation questions.
+- [AI receptionist vs hiring a receptionist](https://wrdmedia.com/guides/ai-receptionist-vs-hiring-a-receptionist/): True DFW cost comparison for trade businesses.
+- [Missed calls and contractors after hours](https://wrdmedia.com/guides/missed-calls-contractors-after-hours/): Fact-checking common missed-call statistics and caller behavior.
+- [Pergola cost drivers and permits in Frisco, McKinney, Prosper](https://wrdmedia.com/guides/pergola-cost-frisco-mckinney-prosper/): Local permit considerations and quote factors.
+- [Artificial turf cost drivers and HOA rules in DFW](https://wrdmedia.com/guides/artificial-turf-cost-and-hoa-rules-dfw/): Texas law context and pricing variables.
+- [Roof replacement and hail in DFW](https://wrdmedia.com/guides/roof-replacement-hail-dfw/): Licensing, insurance, and buyer questions in North Texas.
 
 ## Fractional CMO by city
-- [Frisco, TX](https://wrdmedia.com/fractional-cmo-frisco-tx/)
-- [McKinney, TX](https://wrdmedia.com/fractional-cmo-mckinney-tx/)
-- [Prosper, TX](https://wrdmedia.com/fractional-cmo-prosper-tx/)
-- [Plano, TX](https://wrdmedia.com/fractional-cmo-plano-tx/)
-- [Allen, TX](https://wrdmedia.com/fractional-cmo-allen-tx/)
-- [Dallas-Fort Worth](https://wrdmedia.com/fractional-cmo-dallas-fort-worth/)
+- [Fractional CMO in Frisco, TX](https://wrdmedia.com/fractional-cmo-frisco-tx/)
+- [Fractional CMO in McKinney, TX](https://wrdmedia.com/fractional-cmo-mckinney-tx/)
+- [Fractional CMO in Prosper, TX](https://wrdmedia.com/fractional-cmo-prosper-tx/)
+- [Fractional CMO in Plano, TX](https://wrdmedia.com/fractional-cmo-plano-tx/)
+- [Fractional CMO in Allen, TX](https://wrdmedia.com/fractional-cmo-allen-tx/)
+- [Fractional CMO in Dallas-Fort Worth](https://wrdmedia.com/fractional-cmo-dallas-fort-worth/)
 
 ## Fractional CMO by trade
-- [Pergola and outdoor living](https://wrdmedia.com/fractional-cmo-for-pergola-contractors/)
-- [Turf and rubber surfacing](https://wrdmedia.com/fractional-cmo-for-turf-contractors/)
-- [Roofing](https://wrdmedia.com/fractional-cmo-for-roofing-contractors/)
-- [Fencing](https://wrdmedia.com/fractional-cmo-for-fencing-contractors/)
-- [Decks and outdoor kitchens](https://wrdmedia.com/fractional-cmo-for-deck-and-outdoor-kitchen-builders/)
-- [Pools and spas](https://wrdmedia.com/fractional-cmo-for-pool-and-spa-builders/)
-- [Concrete and epoxy](https://wrdmedia.com/fractional-cmo-for-concrete-and-epoxy-contractors/)
+- [Fractional CMO for pergola contractors](https://wrdmedia.com/fractional-cmo-for-pergola-contractors/)
+- [Fractional CMO for turf contractors](https://wrdmedia.com/fractional-cmo-for-turf-contractors/)
+- [Fractional CMO for roofing contractors](https://wrdmedia.com/fractional-cmo-for-roofing-contractors/)
+- [Fractional CMO for fencing contractors](https://wrdmedia.com/fractional-cmo-for-fencing-contractors/)
+- [Fractional CMO for deck and outdoor kitchen builders](https://wrdmedia.com/fractional-cmo-for-deck-and-outdoor-kitchen-builders/)
+- [Fractional CMO for pool and spa builders](https://wrdmedia.com/fractional-cmo-for-pool-and-spa-builders/)
+- [Fractional CMO for concrete and epoxy contractors](https://wrdmedia.com/fractional-cmo-for-concrete-and-epoxy-contractors/)
 
-## Local
-- [Frisco, TX](https://wrdmedia.com/frisco-tx/)
-- [McKinney, TX](https://wrdmedia.com/mckinney-tx/)
-- [Prosper, TX](https://wrdmedia.com/prosper-tx/)
-- [Dallas-Fort Worth](https://wrdmedia.com/dallas-fort-worth/)
+## Local marketing hubs (DFW)
+- [Frisco, TX contractor marketing](https://wrdmedia.com/frisco-tx/)
+- [McKinney, TX contractor marketing](https://wrdmedia.com/mckinney-tx/)
+- [Prosper, TX contractor marketing](https://wrdmedia.com/prosper-tx/)
+- [Plano, TX contractor marketing](https://wrdmedia.com/plano-tx/)
+- [Allen, TX contractor marketing](https://wrdmedia.com/allen-tx/)
+- [Dallas-Fort Worth contractor marketing](https://wrdmedia.com/dallas-fort-worth/)
 
-## Guides
-- [All guides](https://wrdmedia.com/guides/)
-- [What is GEO and AEO?](https://wrdmedia.com/guides/what-is-geo-and-aeo/)
-- [Pergola cost in Frisco, McKinney, Prosper](https://wrdmedia.com/guides/pergola-cost-frisco-mckinney-prosper/)
-
-## Live tools
-- [3D pergola designer](https://wrdmedia.com/pergola/)
-- [Turf photo visualizer](https://turf.wrdmedia.com)
-
-## About
-- [Howard Kan](https://wrdmedia.com/about/)
+## Contractor marketing by trade
+- [Pergola and outdoor living contractor marketing](https://wrdmedia.com/pergola-contractor-marketing/)
+- [Turf and rubber surfacing contractor marketing](https://wrdmedia.com/turf-contractor-marketing/)
+- [Roofing contractor marketing](https://wrdmedia.com/roofing-contractor-marketing/)
+- [Fencing contractor marketing](https://wrdmedia.com/fencing-contractor-marketing/)
+- [Deck and outdoor kitchen contractor marketing](https://wrdmedia.com/deck-outdoor-kitchen-contractor-marketing/)
+- [Pool and spa contractor marketing](https://wrdmedia.com/pool-spa-contractor-marketing/)
+- [Concrete and epoxy contractor marketing](https://wrdmedia.com/concrete-epoxy-contractor-marketing/)
