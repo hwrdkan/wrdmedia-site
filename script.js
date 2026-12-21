@@ -46,8 +46,8 @@ function socialLinks() {
 
 const contactLinks = $("#book .direct");
 if (contactLinks) contactLinks.after(socialLinks());
-const footer = $(".foot__top");
-if (footer) footer.append(socialLinks());
+const footerMark = $(".foot__top .foot__mark");
+if (footerMark) footerMark.after(socialLinks());
 
 const fmtTime = iso => new Intl.DateTimeFormat("en-US", { timeZone: CONFIG.timezone, hour: "numeric", minute: "2-digit" }).format(new Date(iso));
 const fmtDay = (iso, opts) => new Intl.DateTimeFormat("en-US", { timeZone: CONFIG.timezone, ...opts }).format(new Date(iso));
@@ -118,6 +118,17 @@ const dayKey = iso => new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.timezo
     else if (loops.has(kind)) en.target.classList.remove("play");
   }), { threshold: 0.3 });
   items.forEach(e => io.observe(e));
+
+  const motionToggle = $(".motion-toggle");
+  if (motionToggle) {
+    const cards = document.getElementById(motionToggle.getAttribute("aria-controls"));
+    show(motionToggle);
+    motionToggle.addEventListener("click", () => {
+      const paused = cards.classList.toggle("is-paused");
+      motionToggle.setAttribute("aria-pressed", String(paused));
+      motionToggle.title = paused ? "Resume animations" : "Pause animations";
+    });
+  }
 
   // Keep the whole answer in the layout while progressively revealing its letters.
   document.querySelectorAll(".mini-search__result").forEach(result => {
@@ -195,11 +206,24 @@ const dayKey = iso => new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.timezo
   });
 })();
 
-/* ---------- Sticky CTA steps aside when you are already at the booking section ---------- */
+/* ---------- Keep the sticky CTA clear of booking and footer content ---------- */
 (function stickyCta() {
-  const bar = $(".sticky-cta"), book = $("#book");
-  if (!bar || !book || !("IntersectionObserver" in window)) return;
-  new IntersectionObserver(l => bar.classList.toggle("is-hidden", l[0].isIntersecting), { threshold: 0.15 }).observe(book);
+  const bar = $(".sticky-cta"), book = $("#book"), footer = $(".foot");
+  if (!bar || !("IntersectionObserver" in window)) return;
+  const visible = new Set();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const isVisible = entry.target === footer ? entry.isIntersecting : entry.intersectionRatio >= .15;
+      if (isVisible) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    bar.classList.toggle("is-hidden", visible.size > 0);
+  }, { threshold: [0, .15] });
+  if (book) observer.observe(book);
+  if (footer) {
+    observer.observe(footer);
+    document.documentElement.classList.add("sticky-cta-clears-footer");
+  }
 })();
 
 /* ---------- Scroll progress line ---------- */
@@ -641,6 +665,7 @@ const dayKey = iso => new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.timezo
   panel.innerHTML = html;
   bar.insertAdjacentElement("afterend", panel);
 
+  const pageContent = [...document.querySelectorAll("main, footer.foot")];
   const mq = matchMedia("(min-width:760px)");
   function setOpen(o) {
     if (o && mq.matches) return;
@@ -650,6 +675,7 @@ const dayKey = iso => new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.timezo
     btn.setAttribute("aria-expanded", String(o));
     btn.setAttribute("aria-label", o ? "Close menu" : "Open menu");
     document.documentElement.classList.toggle("mnav-open", o);
+    pageContent.forEach(element => { element.inert = o; });
   }
   btn.addEventListener("click", () => setOpen(panel.hidden));
   panel.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });

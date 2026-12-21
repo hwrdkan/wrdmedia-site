@@ -25,6 +25,10 @@
   X-Robots-Tag: noindex, nofollow, noarchive
   Cache-Control: no-cache
 
+/email-signature/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-cache
+
 /
   Cache-Control: no-cache
 

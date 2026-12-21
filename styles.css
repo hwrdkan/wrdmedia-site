@@ -99,6 +99,13 @@ p{margin:0}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude}
 
 /* ---------- problem cards + mini infographics ---------- */
+.bottlenecks-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.overview .bottlenecks-heading h2{margin-bottom:0}
+.motion-toggle{display:grid;flex:none;place-items:center;width:44px;height:44px;border:1px solid var(--hair-strong);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
+.motion-toggle[hidden]{display:none}
+.motion-toggle::before{content:"";width:10px;height:14px;border-inline:2px solid currentColor}
+.motion-toggle[aria-pressed="true"]::before{width:0;height:0;margin-left:2px;border:0;border-block:7px solid transparent;border-inline-start:11px solid currentColor}
+.leaks.is-paused .mini *,.leaks.is-paused .mini *::before,.leaks.is-paused .mini *::after{animation:none!important}
 .leaks{display:grid;gap:24px;grid-template-columns:1fr}
 .leak{display:flex;flex-direction:column;gap:16px}
 .leak p{color:var(--ink-soft)}
@@ -419,7 +426,7 @@ main:focus{outline:none}
 .tryit__links a,.direct a{display:inline-block;padding:12px 4px;margin:-12px 0}
 .tryit__links{display:flex;flex-wrap:wrap;gap:4px 16px}
 .sticky-cta{transition:transform .3s var(--ease)}
-.sticky-cta.is-hidden{transform:translateY(110%)}
+.sticky-cta.is-hidden{visibility:hidden;transform:translateY(110%)}
 .embed-sheet{position:fixed;inset:0;z-index:300;background:#000;display:grid;grid-template-rows:56px minmax(0,1fr);height:100vh;height:100dvh}
 .embed-sheet__bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 16px;border-bottom:1px solid var(--hair-strong);background:#000}
 .embed-sheet__bar span{font:800 1rem/1.2 var(--display);font-stretch:112%;letter-spacing:-.02em}
@@ -682,6 +689,19 @@ h1,h2{-webkit-text-stroke:.5px rgba(214,220,230,.4);text-shadow:0 1px 2px rgba(0
 .foot__areas span{font-weight:700;color:#fff;letter-spacing:.06em;text-transform:uppercase;font-size:.75rem;align-self:center}
 .foot__areas a{color:var(--ink-soft);text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
 .foot__areas a:hover{color:#fff}
+.foot__top nav{margin-inline-start:auto}
+@media(max-width:759px){
+  html{scroll-padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  html.sticky-cta-clears-footer body{padding-bottom:0}
+  .foot{padding:24px 0 max(18px,env(safe-area-inset-bottom))}
+  .foot__top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px}
+  .foot__top .social-links{grid-column:2;grid-row:1}
+  .foot__top nav{grid-column:1/-1;margin-inline-start:0;gap:0 12px}
+  .foot__top nav a{min-height:44px}
+  .foot .foot__areas{gap:0 12px;margin-top:10px}
+  .foot .foot__areas a{min-height:32px;font-size:.875rem;justify-content:flex-start}
+  .foot__legal{margin-top:14px;padding-top:10px}
+}
 .guidelist{display:grid;gap:16px}
 /* ---------- v7: liquid glass, second pass ---------- */
 /* 1. Depth behind the glass: ambient light for the glass to bend, plus a faint grain */
