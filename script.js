@@ -242,7 +242,7 @@ const dayKey = iso => new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.timezo
   draw();
 })();
 
-/* ---------- 3D coverflow: port of the myagencylogics.com Coverflow3D component ---------- */
+/* ---------- 3D coverflow ---------- */
 (function coverflow() {
   document.querySelectorAll("[data-coverflow]").forEach(root => {
     const stage = root.querySelector(".cf3d__stage"), cardsEl = root.querySelector(".cf3d__cards");
